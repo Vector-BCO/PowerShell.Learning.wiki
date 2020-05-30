@@ -1,4 +1,4 @@
-Назад в [Cписок тем](./Description.md)
+Назад в [Cписок тем](https://github.com/Vector-BCO/PowerShell.Learning/wiki)
 
 # Объект в PowerShell
 ## Определение
