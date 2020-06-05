@@ -2,11 +2,11 @@
 1. [Создание и модификация объектов](https://github.com/Vector-BCO/PowerShell.Learning/wiki/Objects)
    - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/objects)
 2. Работа с циклами
-   - [Практика]()
+   - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/loops)
 3. Удаленное выполнение команд
    - [Практика]()
 4. Регулярные выражения, поиск, замена и анализ текста
-   - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/regex)
+   - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/blob/master/regex/regex.md)
 5. Оптимизация и хорошие практики
    - [Практика]()
 
