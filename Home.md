@@ -6,7 +6,7 @@
 3. Удаленное выполнение команд
    - [Практика]()
 4. Регулярные выражения, поиск, замена и анализ текста
-   - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/blob/master/regex/regex.md)
+   - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/blob/master/regex)
 5. Оптимизация и хорошие практики
    - [Практика]()
 
