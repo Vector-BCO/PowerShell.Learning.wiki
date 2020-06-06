@@ -1,9 +1,9 @@
 # Список тем
 1. [Создание и модификация объектов](https://github.com/Vector-BCO/PowerShell.Learning/wiki/Objects)
    - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/objects)
-2. Работа с циклами
+2. [Работа с циклами](https://github.com/Vector-BCO/PowerShell.Learning/wiki/Loops)
    - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/loops)
-3. Удаленное выполнение команд
+3. [Удаленное выполнение команд]()
    - [Практика]()
 4. Регулярные выражения, поиск, замена и анализ текста
    - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/blob/master/regex)
