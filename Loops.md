@@ -26,7 +26,7 @@
 [get-help about_Continue](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_continue?view=powershell-5.1)
 
 # Случаи использования разных типов циклов
-## Do { <Code> } Until ( <Statement> )
+## Do { \<Code\> } Until ( \<Statement\> )
     Пока <Statement> не будет правдиво <Code> будет выполняться
     При любом <Statement>, <Code> выполниться минимум 1 раз.
 ### Пример
@@ -38,7 +38,7 @@ Do {
 } Until ( $i -ge 5 )
 ```
 
-## For ( <OnceBeginConfig> ; <Statement> ; <EachIterationCodeBlock> ) { <Code> }
+## For ( \<OnceBeginConfig\> ; \<Statement\> ; \<EachIterationCodeBlock\> ) { \<Code\> }
     Традиционный механизм позволяющий повторить часть кода несколько раз до тех пор пока <Statement> будет равно $True
     Полные аналоги есть во многих языках.
 ### Пример №1 (традиционный пример)
@@ -56,7 +56,7 @@ For ($i = $k = 1 ; $i -le 5; write-host "k : $k") {
 }
 ```
 
-## While ( <Statement> ) { <Code> }
+## While ( \<Statement\> ) { \<Code\> }
     Если <Statement> равно $True - код будет выполняться
     В отличии от Do\Until если <Statement> будет $False код внутри цикла не выполнится ни разу
 ### Пример
