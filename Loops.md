@@ -11,22 +11,22 @@
     - Возможность создать вечную петлю ("зависание" скрипта)
 
 В PowerShell 
-[get-help about_Do](https://docs.microsoft.com/ru-ru/PowerShell/module/microsoft.powershell.core/about/about_do?view=powershell-5.1)
-[get-help about_For](https://docs.microsoft.com/en-us/PowerShell/module/microsoft.PowerShell.core/about/about_for?view=powershell-5.1)
-[get-help about_While](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_while?view=powershell-5.1)
-[get-help about_Foreach](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_foreach?view=powershell-5.1)
+- [get-help about_Do](https://docs.microsoft.com/ru-ru/PowerShell/module/microsoft.powershell.core/about/about_do?view=powershell-5.1)
+- [get-help about_For](https://docs.microsoft.com/en-us/PowerShell/module/microsoft.PowerShell.core/about/about_for?view=powershell-5.1)
+- [get-help about_While](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_while?view=powershell-5.1)
+- [get-help about_Foreach](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_foreach?view=powershell-5.1)
 
     **Foreach -Parrallel в PowerShell 5 (Workflows)**
-[Get-Help about_Foreach-Parrallel](https://docs.microsoft.com/en-us/powershell/module/psworkflow/about/about_foreach-parallel?view=powershell-5.1)
-    **Foreach-Parrallel для PowerShell \< 7 версии** 
-   [Bonus](https://gallery.technet.microsoft.com/scriptcenter/Foreach-Parallel-Parallel-a8f3d22b)
+- [Get-Help about_Foreach-Parrallel](https://docs.microsoft.com/en-us/powershell/module/psworkflow/about/about_foreach-parallel?view=powershell-5.1)
 
+    **Foreach-Parrallel для PowerShell \< 7 версии** 
+- [Bonus Script](https://gallery.technet.microsoft.com/scriptcenter/Foreach-Parallel-Parallel-a8f3d22b)
 
     **Foreach -Parrallel в PowerShell 7**
-[Foreach-Object -Parallel](https://devblogs.microsoft.com/powershell/powershell-foreach-object-parallel-feature/)
+- [Foreach-Object -Parallel](https://devblogs.microsoft.com/powershell/powershell-foreach-object-parallel-feature/)
 
-[get-help about_Break](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_break?view=powershell-5.1)
-[get-help about_Continue](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_continue?view=powershell-5.1)
+- [get-help about_Break](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_break?view=powershell-5.1)
+- [get-help about_Continue](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_continue?view=powershell-5.1)
 
 # Случаи использования разных типов циклов
 ### Do { \<Code\> } Until ( \<Statement\> )
@@ -70,7 +70,10 @@ While($i -le 5){
 ```
 
 ### PowerShell 5 Foreach-Object
-    
+Различаются 2 конструкции Foreach и Foreach-Object, где в некоторых случаях Foreach является алиасом Foreach-Object,
+а в некоторых случая эти конструкции разняться по принципу работы. В примере 1 и примере 2 могут быть использованы как
+Foreach-Object, так и алиас Foreach.
+В примере 3 Foreach-Object использовать не может быть.
 
 #### Пример №1 Передача объектов через пайп
 ```PowerShell
