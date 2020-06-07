@@ -18,8 +18,10 @@
 
     **Foreach -Parrallel в PowerShell 5 (Workflows)**
 - [Get-Help about_Foreach-Parrallel](https://docs.microsoft.com/en-us/powershell/module/psworkflow/about/about_foreach-parallel?view=powershell-5.1)
-    **Foreach-Parrallel для PowerShell \< 7 версии** 
+
+    **Foreach-Parrallel для PowerShell \< 7 версии**
 - [Bonus Script](https://gallery.technet.microsoft.com/scriptcenter/Foreach-Parallel-Parallel-a8f3d22b)
+
     **Foreach -Parrallel в PowerShell 7**
 - [Foreach-Object -Parallel](https://devblogs.microsoft.com/powershell/powershell-foreach-object-parallel-feature/)
 
