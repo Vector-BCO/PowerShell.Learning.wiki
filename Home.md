@@ -3,12 +3,12 @@
    - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/objects)
 2. [Работа с циклами](https://github.com/Vector-BCO/PowerShell.Learning/wiki/Loops)
    - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/loops)
-3. [Удаленное выполнение команд]()
-   - [Практика]()
-4. Регулярные выражения, поиск, замена и анализ текста
+3. [Удаленное выполнение команд]
+   - [Практика]
+4. [Регулярные выражения, поиск, замена и анализ текста]
    - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/blob/master/regex)
-5. Оптимизация и хорошие практики
-   - [Практика]()
+5. [Оптимизация и хорошие практики]
+   - [Практика]
 
 # Дополнительные линки
 1. [YouTube канал o PowerShell 5. Автор: Yuriy Lebedev](https://www.youtube.com/playlist?list=PLU4HoaX9cJ1Dm9XChpfOHZGrCyVT6vKdH&app=desktop)

@@ -16,20 +16,23 @@
 [get-help about_While](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_while?view=powershell-5.1)
 [get-help about_Foreach](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_foreach?view=powershell-5.1)
 
-**Foreach -Parrallel в PowerShell 5 (Workflows)**
+    **Foreach -Parrallel в PowerShell 5 (Workflows)**
 [Get-Help about_Foreach-Parrallel](https://docs.microsoft.com/en-us/powershell/module/psworkflow/about/about_foreach-parallel?view=powershell-5.1)
+    **Foreach-Parrallel для PowerShell \< 7 версии** 
+   [Bonus](https://gallery.technet.microsoft.com/scriptcenter/Foreach-Parallel-Parallel-a8f3d22b)
 
-**Foreach -Parrallel в PowerShell 7**
+
+    **Foreach -Parrallel в PowerShell 7**
 [Foreach-Object -Parallel](https://devblogs.microsoft.com/powershell/powershell-foreach-object-parallel-feature/)
 
 [get-help about_Break](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_break?view=powershell-5.1)
 [get-help about_Continue](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_continue?view=powershell-5.1)
 
 # Случаи использования разных типов циклов
-## Do { \<Code\> } Until ( \<Statement\> )
+### Do { \<Code\> } Until ( \<Statement\> )
     Пока <Statement> не будет правдиво <Code> будет выполняться
     При любом <Statement>, <Code> выполниться минимум 1 раз.
-### Пример
+#### Пример
 ```PowerShell
 $i = 1
 Do {
@@ -38,16 +41,14 @@ Do {
 } Until ( $i -ge 5 )
 ```
 
-## For ( \<OnceBeginConfig\> ; \<Statement\> ; \<EachIterationCodeBlock\> ) { \<Code\> }
+### For ( \<OnceBeginConfig\> ; \<Statement\> ; \<EachIterationCodeBlock\> ) { \<Code\> }
     Традиционный механизм позволяющий повторить часть кода несколько раз до тех пор пока <Statement> будет равно $True
     Полные аналоги есть во многих языках.
-### Пример №1 (традиционный)
+#### Пример №1 (традиционный)
 ```PowerShell
-For ( $i = 1 ; $i -le 5 ; $i++ ) { 
-    $i
-}
+For ( $i = 1 ; $i -le 5 ; $i++ ) { $i }
 ```
-### Пример №2 (нетрадиционный)
+#### Пример №2 (нетрадиционный)
 ```PowerShell
 For ($i = $k = 1 ; $i -le 5; write-host "k : $k") { 
     $i
@@ -56,14 +57,39 @@ For ($i = $k = 1 ; $i -le 5; write-host "k : $k") {
 }
 ```
 
-## While ( \<Statement\> ) { \<Code\> }
+### While ( \<Statement\> ) { \<Code\> }
     Если <Statement> равно $True - код будет выполняться
     В отличии от Do\Until если <Statement> будет $False код внутри цикла не выполнится ни разу
-### Пример
+#### Пример
 ```PowerShell
 $i = 1
 While($i -le 5){
     $i
     $i++
 }
+```
+
+### PowerShell 5 Foreach-Object
+    
+
+#### Пример №1 Передача объектов через пайп
+```PowerShell
+1..5 | Foreach-Object { $_ }
+```
+#### Пример №2 Аналог примера №1 без пайпа
+```PowerShell
+ForEach-Object -InputObject @(1..5) -Process { $_ }
+```
+#### Пример №3 Перебор элементов в предопределенной (не автоматической) переменной
+```PowerShell
+ForEach($i in @(1..10)) { Test-Connection -Quiet "172.28.110.$i" -Count 1 }
+```
+
+### PowerShell 7 Foreach-Object -Parallel
+Все утверждения для PowerShell 5 справедливо кроме Workflow который в 7 версии обозначен как Deprecated
+В свою очередь Foreach-Object -Parallel в PoSh7 работает без дополнительных оберток (из коробки)
+
+#### Пример
+```PowerShell
+1..10 | ForEach-Object -Parallel { Test-Connection -Quiet "172.28.110.$_" -Count 1 }
 ```
