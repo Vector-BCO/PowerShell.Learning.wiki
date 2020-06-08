@@ -4,9 +4,9 @@
 2. [Работа с циклами](https://github.com/Vector-BCO/PowerShell.Learning/wiki/Loops)
    - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/loops)
 3. [Удаленное выполнение команд]
-   - [Практика]
+   - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/remote)
 4. [Регулярные выражения, поиск, замена и анализ текста]
-   - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/blob/master/regex)
+   - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/regex)
 5. [Оптимизация и хорошие практики]
    - [Практика]
 
