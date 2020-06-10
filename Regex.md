@@ -6,8 +6,8 @@
 
 ## Занимательное чтиво 
 [Jeffrey E.F. Friedl "Mastering Regular Expressions" \[O'Reilly\]](https://www.oreilly.com/library/view/mastering-regular-expressions/0596528124/)
-Существует несколько вариантов переводов в том числе англоязычный и русскоязычный
 
+Существует несколько вариантов переводов в том числе англоязычный и русскоязычный
 
 ## Онлайн конструктор и валидатор регулярных выражений
 [regex101](https://regex101.com/)
