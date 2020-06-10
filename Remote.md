@@ -1,3 +1,5 @@
+[К списку тем](https://github.com/Vector-BCO/PowerShell.Learning/wiki)
+
 # Конфигурация
 В PowerShell используется [WinRM](https://docs.microsoft.com/en-us/windows/win32/winrm/portal) который основан на [WS-Management Protocol](https://docs.microsoft.com/en-us/windows/win32/winrm/ws-management-protocol) что дает довольно широкий спектр настроек безопасности.
 
