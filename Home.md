@@ -7,7 +7,7 @@
    - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/remote)
 4. [Регулярные выражения, поиск, замена и анализ текста](https://github.com/Vector-BCO/PowerShell.Learning/wiki/Regex)
    - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/regex)
-5. [Оптимизация и хорошие практики]
+5. [Оптимизация и хорошие практики](https://github.com/Vector-BCO/PowerShell.Learning/wiki/Optimization)
    - [Практика](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/optimization)
 
 # Дополнительные линки
