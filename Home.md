@@ -31,5 +31,5 @@
 2.  [Releases](https://github.com/PowerShell/powershell/releases)
 
 # Мои контакты
-[Telegram](https://t.me/Vector_BCO)
-[Email](mailto:Vector.BCO@gmail.com)
+- [Telegram](https://t.me/Vector_BCO)
+- [Email](mailto:Vector.BCO@gmail.com)
