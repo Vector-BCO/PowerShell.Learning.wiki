@@ -9,19 +9,26 @@
 
 Существует несколько вариантов переводов в том числе англоязычный и русскоязычный
 
+## Доступно и довольно полно расписанная статья по использованию регулярных выражений в PowerShell
+[Блог Kevin Marquette](https://powershellexplained.com/2017-07-31-Powershell-regex-regular-expression/)
+
 ## Онлайн конструктор и валидатор регулярных выражений
 [regex101](https://regex101.com/)
 
 ## База готовых регулярных выражений
 [regexlib](http://regexlib.com/)
 
-# Коммандлеты функции и классы
+# Коммандлеты, операторы сравнения, класс [regex], переменная 
 ## Select-String -Pattern 'Exp1'
+https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-string?view=powershell-7
 
-## -match 'Exp1'
+## -match -replace -split и -cmatch -creplace -csplit 
+https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comparison_operators?view=powershell-5.1
 
-## -replace 'Exp1', 'Exp2'
+## Класс [regex]
+https://docs.microsoft.com/en-us/dotnet/api/system.text.regularexpressions.regex?view=netcore-3.1
 
-## [regex]::
-
-## "String".Match('Exp1')
+## Методы "String": .Match(), .Split(), .Replace()
+```PowerShell
+"" | Get-Member
+```
