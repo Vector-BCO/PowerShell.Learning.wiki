@@ -34,7 +34,7 @@ $Object_1 | Add-Member -MemberType NoteProperty -Name Description -Value "Some D
 $Object_1 | Add-Member -MemberType NoteProperty -Name StartupType -Value "JustMagic" -Force
 
 # Хеш таблица - быстро и удобно 
-$Object_2 = [PsObject]@{ Name = "TestObject"; RefName = "TestObject"; Description = "Some Other Description"; StartupType = "JustMagic" }
+$Object_2 = [PsCustomObject]@{ Name = "TestObject"; RefName = "TestObject"; Description = "Some Other Description"; StartupType = "JustMagic" }
 
 # При сравнении 2х объектов сохраненных в $Service и $Service_Copy можно увидеть что они отличаются в одном параметре но совпадают в 3х других
 Compare-Object -ReferenceObject $Object_1 -DifferenceObject $Object_2 -Property Name, RefName, Description, StartupType
