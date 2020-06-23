@@ -40,7 +40,7 @@ $Object_2 = [PsCustomObject]@{ Name = "TestObject"; RefName = "TestObject"; Desc
 Compare-Object -ReferenceObject $Object_1 -DifferenceObject $Object_2 -Property Name, RefName, Description, StartupType
 
 # Создание объекта при помощи Select-Object 
-$Bike = "" | Select-Object @{N="Name", E={"Bike"}}, @{N="Producent", E={"Yamaha"}}, @{N="Model", E={"YZF-R1"}}, @{N="Color", E={"Krasnenkiy"}}
+$Bike = "" | Select-Object @{N="Name"; E={"Bike"}}, @{N="Producent"; E={"Yamaha"}}, @{N="Model"; E={"YZF-R1"}}, @{N="Color"; E={"Krasnenkiy"}}
 ```
 
 ### Просмотр параметров и методов объектов
