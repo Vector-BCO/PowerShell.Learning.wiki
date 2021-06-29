@@ -1,22 +1,25 @@
-[К списку тем](https://github.com/Vector-BCO/PowerShell.Learning/wiki)
+[Goto topics list](https://github.com/Vector-BCO/PowerShell.Learning/wiki)
 
-# Конфигурация
-В PowerShell используется [WinRM](https://docs.microsoft.com/en-us/windows/win32/winrm/portal) который основан на [WS-Management Protocol](https://docs.microsoft.com/en-us/windows/win32/winrm/ws-management-protocol) что дает довольно широкий спектр настроек безопасности.
+# Configuration
+PowerShell uses [WinRM](https://docs.microsoft.com/en-us/windows/win32/winrm/portal) based on [WS-Management Protocol](https://docs.microsoft.com/en-us/windows/win32/winrm/ws-management-protocol) providing a wide range of security settings.
 
-Настройки по умолчанию дает возможность подключения всем и отовсюду, что правда без авторизации работать это будет исключительно в домене и при административном уровне привилегий.
+By default remote management is disabled. 
+After remote management enabling, without rights tuning, connections will be allowed for anyone to anywhere. Important to know that computers should be join to domain and elevated right required.
 
-Для настройки можно использовать утилиту [winrm](https://docs.microsoft.com/en-us/windows/win32/winrm/installation-and-configuration-for-windows-remote-management)
-Пример:
+For configuration could be used next tool [winrm](https://docs.microsoft.com/en-us/windows/win32/winrm/installation-and-configuration-for-windows-remote-management)
+Example:
     winrm quickconfig
 
-Или набор коммандлетов [PSRemoting](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/enable-psremoting?view=powershell-5.1)
-Пример:
+PowerShell cmdlet equivalent  [PSRemoting](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/enable-psremoting?view=powershell-5.1)
+Example:
     Enable-PSRemoting -Force
 
-Так же в рамках домена настройку [winrm можно производить через GPO](https://www.kjctech.net/how-to-enable-winrm-with-domain-group-policy-for-powershell-remoting/)
+Configuration in the domain could be done with Group policy: [winrm GPO configuration](https://www.kjctech.net/how-to-enable-winrm-with-domain-group-policy-for-powershell-remoting/)
 
 # New-PSSession
-Коммандлет для установления подключения с компьютерами в сети
+Cmdlet for connection to the remote PC
+Connection procedure is quite lengthy itself (compared to other language procedures) Therefore, where several successive operations on remote PCs required, then the logic should be built on PSSession in terms of performance
+
 Сама процедура установки подключения довольно длительная (в сравнении с другими процедурами в языке) 
 Поэтому если необходимо производить несколько операций на удаленных ПК одну за одной, то с точки зрения производительности логику стоит выстраивать на PSSession
 

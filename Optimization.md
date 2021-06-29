@@ -1,24 +1,23 @@
-[К списку тем](https://github.com/Vector-BCO/PowerShell.Learning/wiki)
+[Goto topics list](https://github.com/Vector-BCO/PowerShell.Learning/wiki)
 
-# Хорошие практики (Общие)
-1. Переменные должны определяться в том месте где они используются ([about_scopes](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_scopes?view=powershell-7))
-2. Функции которые используются в одном скрипте оптимально выносить в начало скрипта
-3. Функции которые используются в нескольких скриптах следует выносить в модули
-4. Входные параметры (в скриптах или функциях) следует выносить в Param() блок, 
-где определять их тип, и при возможности валидировать
-5. Желательно иметь возможность запускать скрипты в Non-Interactive mode 
-(read-host должен использоваться только если параметр не задан)
-6. Количество **обязательных** параметров должно быть минимизировано 
+# Good practices (General)
+1. Variables should be defined in a place where they will be used ([about_scopes](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_scopes?view=powershell-7))
+2. Functions used in one script should be placed at the beginning (just after param() block)
+3. Functions usen in multiple scripts should be placed in to the modules and loaded where they needed. 
+Copy-Paste for functions and code blocks produce huge problems in the future.
+4. Script and Function input parameters should be placed in Param() block, where they should be declared and validated.
+5. Good to have possibility execute your script\function in non-interactive mode (by default it should be non-interactive)
+Read-Host may be acceptable just only as backup plan for inputs (parameter not provided or incorrect)
+6. **Mandatory** parameters quantity should be minimized
 (никто не будет пользоваться скриптом в который нужно подать 100 параметров)
-7. Написанный скрипт не стыдно перечитать и поправить
-8. Для финальных релизов скриптов или функций приветствуется использование 
-$ErrorActionPreference = "stop" в комплекте с Try{}Catch{}Finally{}
-9. Всегда есть другое решение кроме вами придуманного, хотя возможно ваше более правильное (красивое\\эффективное)
+7. It`s ok, read finished script once again and fix (optimize) it "for future"
+8. For final script\function good to use `$ErrorActionPreference = "stop"` with `Try{}Catch{}Finally{}`
+9. Always task can be done in many ways. Maybe your solution is best of the best, but good to have that in mind :)
 
-# Хорошие практики (Скорость)
-1. Использование фильтров в максимально левой позиции
-2. Если параметры можно подать массивом, то стоит это делать
-3. Если есть возможность не использовать циклы то не стоит пренебрегать этой возможностью
-4. Если выбор стоит между созданием массива объектов или набора хештаблиц с параметрами - объекты предпочтительнее
-5. Дубликаты кода должны быть минимизированы (убраны в функции или удалены)
-6. Меньше ненужных действий - больше скорость выполнения скрипта
+# Good practices (Performance)
+1. Use filters from left side
+2. If cmdlet accept array as an input - use this possibility ;) 
+3. If loops is not necessary - don`t put them just for fun. Loops are slow.
+4. If you need to chose between hash tables and object array - use last one
+5. Code duplicates should be minimized - remove them or move functionality to the functions
+6. Less not needed actions - better performance (your cap)
