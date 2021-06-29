@@ -1,14 +1,14 @@
 # Topics
 1.  [Working with Objects](https://github.com/Vector-BCO/PowerShell.Learning/wiki/Objects)
-    [Practice](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/objects)
+    \- [Practice](https://github.com/Vector-BCO/PowerShell.Learning/tree/english/objects)
 2.  [Loops](https://github.com/Vector-BCO/PowerShell.Learning/wiki/Loops)
-    [Practice](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/loops)
+    \- [Practice](https://github.com/Vector-BCO/PowerShell.Learning/tree/english/loops)
 3.  [Remote command execution](https://github.com/Vector-BCO/PowerShell.Learning/wiki/Remote)
-    [Practice](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/remote)
+    \- [Practice](https://github.com/Vector-BCO/PowerShell.Learning/tree/english/remote)
 4.  [Regular expressions, search, replace and text analyze](https://github.com/Vector-BCO/PowerShell.Learning/wiki/Regex)
-    [Practice](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/regex)
+    \- [Practice](https://github.com/Vector-BCO/PowerShell.Learning/tree/english/regex)
 5.  [Optimization and best practices](https://github.com/Vector-BCO/PowerShell.Learning/wiki/Optimization)
-    [Practice](https://github.com/Vector-BCO/PowerShell.Learning/tree/master/optimization)
+    \- [Practice](https://github.com/Vector-BCO/PowerShell.Learning/tree/english/optimization)
 
 # Helpful links
 1.  [PowerShell Style Guide](https://github.com/PoshCode/PowerShellPracticeAndStyle)
