@@ -18,19 +18,15 @@ Configuration in the domain could be done with Group policy: [winrm GPO configur
 
 # New-PSSession
 Cmdlet for connection to the remote PC
-Connection procedure is quite lengthy itself (compared to other language procedures) Therefore, where several successive operations on remote PCs required, then the logic should be built on PSSession in terms of performance
+Connection procedure is quite lengthy itself (compared to other language procedures) 
+Therefore, where several successive operations on remote PCs required, then the logic should be built on PSSession in terms of performance
 
-Сама процедура установки подключения довольно длительная (в сравнении с другими процедурами в языке) 
-Поэтому если необходимо производить несколько операций на удаленных ПК одну за одной, то с точки зрения производительности логику стоит выстраивать на PSSession
+There much more connection settings available when used __Sessions__ comparing with using **-ComputerName** parameter for **Invoke-Command** or **Enter-PSSession**
+There is a good practice remove remote sessions when they are not needed anymore. For that used **Remove-PSSession** cmdlet
 
-Параметров настройки подключения намного больше чем при настройке подключения используя параметр ComputerName в Invoke-Command или Enter-PSSession
-
-После выполнения операций хорошей практикой является закрытье открытых сессий при помощи **Remove-PSSession**
-
-Например:
-    Необходимо получить процессоров со всех ПК в домене, после чего сверить со списком доступных процессоров для замены 
-    Когда получится получить список сравнения - выполнить на ПК с необходимыми процессорами скрипт диагностики
-Решение примера может быть похожим на это:
+Example:
+    You need to get processors from all PCs in the domain, then check against the list of available processors for replacement
+    When you get the comparison list, run a diagnostic script on PC with the required processors The solution of the example may be as follows:
 ```PowerShell
     $CompatibleCPUs = Import-CSV "C:\Work Documents\CPUs.csv"
     $Computers = Import-CSV "C:\Work Documents\DomainComputers.csv"
@@ -51,29 +47,30 @@ Connection procedure is quite lengthy itself (compared to other language procedu
 
 
 # Invoke-Command
-Служит для **не интерактивного** выполнения команд (не требующих взаимодействия с пользователем)
-## Параметр -ComputerName
-Параметр может принимать название ПК или его IP адрес или их список.
-В Примере 1 команда будет выполняться на каждом ПК 1 за 1, что при большом количестве итераций
-будет сильно увеличивать время выполнения команды. Пример 2 предпочтительнее.
+Serves for **non-interactive** command execution on remote host (operations not allowed user interaction)
+## -ComputerName parameter
+Parameter accept computer name or IP address, or their list. 
+- Example 1 – the command will be executed on each PC 1 by 1.
+With a large number of iterations this will increase the command execution time.
+- Example 2 is preferable.
 
 ```PowerShell
-    # Пример 1
+    # Example 1
     Get-ADComputer -Filter * | Foreach {
-        # ScriptBlock будет выполнен на каждом ПК >поочередно<
+        # ScriptBlock will be executed on each PC >sequently<
         Invoke-Command -ComputerName $_.Name -ScriptBlock {$Env:ComputerName}
     }
 ```
 ```PowerShell
-    # Пример 2
-    # $ADComputers будет содержать список всех ПК в домене
+    # Example 2
+    # $ADComputers will list all PCs in the domain
     $ADComputers = (Get-ADComputer -Filter *).Name
-    # ScriptBlock будет выполнен на всех ПК >параллельно<
+    # ScriptBlock will be executed on all computers from $ADComputers list >simultaneously<
     Invoke-Command -ComputerName $ADComputers -ScriptBlock {$Env:ComputerName}
 ```
 
-## Параметр -Session
-Описание доступно в **New-PSSession**
+## -Session parameter
+Used \[PSSession\] object as an input produced by **New-PSSession** cmdlet
 
 ```PowerShell
     $ADComputers = (Get-ADComputer -Filter *).Name
@@ -81,19 +78,20 @@ Connection procedure is quite lengthy itself (compared to other language procedu
     Invoke-Command -Session $PoShSession -ScriptBlock {$Env:ComputerName}
 ```
 
-## Параметр -ScriptBlock
-ScriptBlock это часть кода которая находится в фигурных скобках
+## -ScriptBlock parameter
+ScriptBlock part of code stored in curly brackets. 
 ```PowerShell
     { Get-Command Invoke-Command }
 ```
-При этом содержимое скобок само по себе не выполняется и может быть сохранено в переменной и использовано позже
+Importan note, that content of code block is not executed without external command that can do that.
+Codeblock can be compared with function - function declaration and function execution is 2 different actions.
+
 ```PowerShell
     $ScrBlock = { $Env:ComputerName }
 ```
-Следовательно в параметр **-ScriptBlock** можно подать как набор команд обрамленных фигурными скобками, 
-так и переменную которая будет содержать в себе ScriptBlock
+Parameter **-ScriptBlock** accept code framed by curly brackets, same as variable contained \[ScriptBlock\]
 ```PowerShell
-    # Пример
+    # Example
     $Computers = @('ComputerA','ComputerB','ComputerC')
     $ScrBlock = {
         Write-Output "You are connected to $ENV:ComputerName"
@@ -109,9 +107,9 @@ ScriptBlock это часть кода которая находится в фи
     Invoke-Command -ComputerName $Computers -ScriptBlock $ScrBlock
 ```
 
-## Параметр -ASJob 
-Позволяет запустить выполнение команд на удаленных ПК в отдельных процессах и по умолчанию не блокирует дальнейшее выполнение скрипта
-Пример:
+## -ASJob parameter
+Allows running the execution of commands on remote PCs in separate processes and by default does not block further script execution
+Example:
 ```PowerShell
     $Computers = '127.0.0.1'
     $ScrBlock = {
@@ -119,9 +117,9 @@ ScriptBlock это часть кода которая находится в фи
         return 'Some actions A'
     }
     Invoke-Command -ComputerName $Computers -ScriptBlock $ScrBlock -AsJob
-    # Тут можно выполнить часть скрипта который никак не пересекается с выполнением $ScrBlock
+    # Here a part of script can be executed that does not interfere with the execution of $ScrBlock
     'Some other actions B'
-    # Если будет необходимость дождаться выполнения $ScrBlock то для этого доступны Job командлеты
+    # Job commandlets are available if there is a need to wait for the execution of $ScrBlock 
     $Jobs = Get-Job
     $Jobs | Wait-Job -Timeout 60
     $Jobs | Receive-Job
@@ -129,7 +127,4 @@ ScriptBlock это часть кода которая находится в фи
 ```
 
 # Enter-PSSession
-Служит для **интерактивного** выполнения команд
-Параметры ComputerName и Session работают аналогично
-При работе с ComputerName доступно больше дополнительных параметров для управления сеансов 
-которые в случае с Session должны выставляться через **New-PSSession**
+Serves for interactive execution of commands. ComputerName and Session parameters work in the same way. 
